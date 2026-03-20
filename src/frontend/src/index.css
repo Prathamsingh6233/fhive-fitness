@@ -1,0 +1,265 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Fhive Fitness — Near-black + Neon Lime */
+    --background: 0.09 0.003 210;
+    --foreground: 0.94 0.005 210;
+
+    --card: 0.13 0.005 210;
+    --card-foreground: 0.94 0.005 210;
+
+    --popover: 0.13 0.005 210;
+    --popover-foreground: 0.94 0.005 210;
+
+    /* Neon Lime primary */
+    --primary: 0.91 0.24 132;
+    --primary-foreground: 0.1 0.003 210;
+
+    --secondary: 0.16 0.005 210;
+    --secondary-foreground: 0.72 0.008 210;
+
+    --muted: 0.18 0.005 210;
+    --muted-foreground: 0.6 0.008 210;
+
+    --accent: 0.91 0.24 132;
+    --accent-foreground: 0.1 0.003 210;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.22 0.006 210;
+    --input: 0.18 0.005 210;
+    --ring: 0.91 0.24 132;
+
+    --chart-1: 0.91 0.24 132;
+    --chart-2: 0.65 0.18 145;
+    --chart-3: 0.55 0.14 155;
+    --chart-4: 0.78 0.2 138;
+    --chart-5: 0.45 0.12 165;
+
+    --sidebar: 0.1 0.003 210;
+    --sidebar-foreground: 0.94 0.005 210;
+    --sidebar-primary: 0.91 0.24 132;
+    --sidebar-primary-foreground: 0.1 0.003 210;
+    --sidebar-accent: 0.16 0.005 210;
+    --sidebar-accent-foreground: 0.72 0.008 210;
+    --sidebar-border: 0.22 0.006 210;
+    --sidebar-ring: 0.91 0.24 132;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Inter", system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-bebas {
+    font-family: "Bebas Neue", "Inter", sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  .text-lime {
+    color: oklch(0.91 0.24 132);
+  }
+
+  .text-lime-dim {
+    color: oklch(0.75 0.2 132);
+  }
+
+  .bg-gym-dark {
+    background-color: oklch(0.09 0.003 210);
+  }
+
+  .bg-gym-card {
+    background-color: oklch(0.13 0.005 210);
+  }
+
+  .bg-gym-card-2 {
+    background-color: oklch(0.16 0.005 210);
+  }
+
+  .border-lime {
+    border-color: oklch(0.91 0.24 132);
+  }
+
+  .border-lime-dim {
+    border-color: oklch(0.91 0.24 132 / 0.3);
+  }
+
+  .glow-lime {
+    box-shadow: 0 0 20px oklch(0.91 0.24 132 / 0.4), 0 0 50px
+      oklch(0.91 0.24 132 / 0.15);
+  }
+
+  .glow-lime-sm {
+    box-shadow: 0 0 10px oklch(0.91 0.24 132 / 0.25), 0 0 25px
+      oklch(0.91 0.24 132 / 0.1);
+  }
+
+  .glow-lime-lg {
+    box-shadow: 0 0 40px oklch(0.91 0.24 132 / 0.5), 0 0 80px
+      oklch(0.91 0.24 132 / 0.25);
+  }
+
+  .lime-border-glow {
+    border: 1px solid oklch(0.91 0.24 132 / 0.4);
+    box-shadow: 0 0 20px oklch(0.91 0.24 132 / 0.15), inset 0 0 20px
+      oklch(0.91 0.24 132 / 0.03);
+  }
+
+  .card-hover {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s
+      ease;
+  }
+
+  .card-hover:hover {
+    border-color: oklch(0.91 0.24 132 / 0.6);
+    box-shadow: 0 0 30px oklch(0.91 0.24 132 / 0.2), 0 8px 32px
+      oklch(0.05 0 0 / 0.6);
+    transform: translateY(-3px);
+  }
+}
+
+/* Animations */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lime-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 12px oklch(0.91 0.24 132 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px oklch(0.91 0.24 132 / 0.7), 0 0 60px
+      oklch(0.91 0.24 132 / 0.3);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes glow-orb {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out forwards;
+}
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+.animate-slide-in-left {
+  animation: slide-in-left 0.7s ease-out forwards;
+}
+.animate-slide-in-right {
+  animation: slide-in-right 0.7s ease-out forwards;
+}
+.animate-lime-pulse {
+  animation: lime-pulse 2.5s ease-in-out infinite;
+}
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+.animate-glow-orb {
+  animation: glow-orb 4s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.09 0.003 210);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.3 0.006 210);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.91 0.24 132 / 0.5);
+}
